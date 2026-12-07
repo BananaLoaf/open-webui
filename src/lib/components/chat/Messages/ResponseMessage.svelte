@@ -901,7 +901,7 @@
 							{#if !readOnly && !message.done && !message.error}
 								<div class="text-gray-500 dark:text-gray-400">
 									<ResponseActivity
-										label={$i18n.t('Generating...')}
+										label={$i18n.t('Thinking...')}
 										compact={compactPreview || Boolean(visibleResponseContent.trim())}
 									/>
 								</div>

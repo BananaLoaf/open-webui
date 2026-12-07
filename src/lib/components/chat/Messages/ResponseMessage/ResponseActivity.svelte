@@ -60,8 +60,21 @@
 	}
 
 	.label {
-		font-size: 0.8125rem;
-		line-height: 1.4;
+		font-size: 1rem;
+		line-height: 1.5;
+		color: transparent;
+		background-image: linear-gradient(
+			100deg,
+			rgb(128 128 128 / 75%) 0%,
+			rgb(128 128 128 / 75%) 42%,
+			#bdbdbd 50%,
+			rgb(128 128 128 / 75%) 58%,
+			rgb(128 128 128 / 75%) 100%
+		);
+		background-size: 250% 100%;
+		background-clip: text;
+		-webkit-background-clip: text;
+		animation: thinking-shimmer 2s linear infinite;
 	}
 
 	.compact {
@@ -76,6 +89,15 @@
 	.compact .motion {
 		transform: scale(0.75);
 		transform-origin: top left;
+	}
+
+	@keyframes thinking-shimmer {
+		from {
+			background-position: 100% 0;
+		}
+		to {
+			background-position: 0% 0;
+		}
 	}
 
 	@keyframes wave {
@@ -103,8 +125,14 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.particle {
+		.particle,
+		.label {
 			animation: none;
+		}
+
+		.label {
+			color: #808080;
+			background: none;
 		}
 	}
 </style>

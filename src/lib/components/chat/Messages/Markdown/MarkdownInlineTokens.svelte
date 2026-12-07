@@ -70,7 +70,7 @@
 
 {#each tokens as token, tokenIdx (tokenIdx)}
 	{#if token.type === 'escape'}
-		{unescapeHtml(token.text)}
+		<TextToken token={{ raw: unescapeHtml(token.text) }} {done} />
 	{:else if token.type === 'html'}
 		<HtmlToken {id} {token} {onSourceClick} />
 	{:else if token.type === 'link'}
@@ -101,18 +101,41 @@
 		<Image src={token.href} alt={token.text} allowExternal={true} />
 	{:else if token.type === 'strong'}
 		<strong
-			><svelte:self id={`${id}-strong`} tokens={token.tokens} {sourceIds} {onSourceClick} /></strong
+			><svelte:self
+				id={`${id}-strong`}
+				tokens={token.tokens}
+				{sourceIds}
+				{onSourceClick}
+				{done}
+			/></strong
 		>
 	{:else if token.type === 'em'}
-		<em><svelte:self id={`${id}-em`} tokens={token.tokens} {sourceIds} {onSourceClick} /></em>
+		<em><svelte:self id={`${id}-em`} tokens={token.tokens} {sourceIds} {onSourceClick} {done} /></em
+		>
 	{:else if token.type === 'codespan'}
 		<CodespanToken {token} {done} />
 	{:else if token.type === 'br'}
 		<br />
 	{:else if token.type === 'del'}
-		<del><svelte:self id={`${id}-del`} tokens={token.tokens} {sourceIds} {onSourceClick} /></del>
+		<del
+			><svelte:self
+				id={`${id}-del`}
+				tokens={token.tokens}
+				{sourceIds}
+				{onSourceClick}
+				{done}
+			/></del
+		>
 	{:else if token.type === 'underline'}
-		<u><svelte:self id={`${id}-underline`} tokens={token.tokens} {sourceIds} {onSourceClick} /></u>
+		<u
+			><svelte:self
+				id={`${id}-underline`}
+				tokens={token.tokens}
+				{sourceIds}
+				{onSourceClick}
+				{done}
+			/></u
+		>
 	{:else if token.type === 'inlineKatex'}
 		{#if token.text}
 			<KatexRenderer content={token.text} displayMode={token?.displayMode ?? false} />

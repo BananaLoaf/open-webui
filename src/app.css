@@ -261,14 +261,26 @@ select {
 @keyframes fade-in-token {
 	from {
 		opacity: 0;
+		mask-position: 100% 0;
 	}
 	to {
 		opacity: 1;
+		mask-position: 0% 0;
 	}
 }
 
 .fade-in-token {
-	animation: fade-in-token 100ms ease-out;
+	mask-image: linear-gradient(to right, #000 40%, transparent 60%);
+	mask-size: 250% 100%;
+	mask-repeat: no-repeat;
+	animation: fade-in-token 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fade-in-token {
+		/* Preserve animationend so completed fragments can be folded into plain text. */
+		animation-duration: 1ms;
+	}
 }
 
 .katex-mathml {
